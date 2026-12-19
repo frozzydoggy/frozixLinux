@@ -1,34 +1,42 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Verify ISO — frozixLinux</title>
-  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="assets/arch.css">
 </head>
 <body>
-  <header>
-    <nav class="nav">
-      <a class="brand" href="index.html">frozixLinux</a>
-      <div>
-        <a href="download.html">Download</a> ·
-        <a href="install.html">Installation Guide</a> ·
-        <a href="verify.html">Verify ISO</a>
-      </div>
-    </nav>
+  <header class="arch-topbar">
+    <div class="arch-topbar-inner">
+      <a class="arch-brand" href="index.html">
+        <span class="arch-mark">f</span>
+        <span>frozixLinux</span>
+      </a>
+      <nav class="arch-nav">
+        <a href="index.html">Home</a>
+        <a href="download.html">Download</a>
+        <a href="install.html">Install</a>
+        <a class="active" href="verify.html">Verify</a>
+        <a href="https://github.com/frozzydoggy/frozixLinux" target="_blank" rel="noopener noreferrer">Repository</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
+  <main class="arch-container">
     <h1>Verify the installation image</h1>
-    <p>Before writing the ISO to USB, confirm the SHA-256 digest matches the <code>SHA256SUMS</code> file attached to the release.</p>
+    <p>Confirm the SHA-256 digest matches the SHA256SUMS file attached to your GitHub Release before flashing USB media.</p>
 
     <h2>Using sha256sum</h2>
-    <pre><code>sha256sum -c SHA256SUMS --ignore-missing</code></pre>
+    <div class="code-box"><pre><code>sha256sum -c SHA256SUMS --ignore-missing</code></pre></div>
 
     <h2>Using the repository helper script</h2>
-    <pre><code>python3 scripts/checksum-verify.py frozixlinux-x86_64.iso SHA256SUMS</code></pre>
+    <div class="code-box"><pre><code>python3 scripts/checksum-verify.py frozixlinux-x86_64.iso SHA256SUMS</code></pre></div>
   </main>
 
-  <script src="assets/install-guide.js"></script>
+  <footer class="arch-footer">
+    frozixLinux verification · SHA256SUMS checks
+  </footer>
+  <script src="assets/arch.js"></script>
 </body>
 </html>
