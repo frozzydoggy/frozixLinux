@@ -1,82 +1,84 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Installation Guide — frozixLinux</title>
-  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="assets/arch.css">
 </head>
 <body>
-  <header>
-    <nav class="nav">
-      <a class="brand" href="index.html">frozixLinux</a>
-      <div>
-        <a href="download.html">Download</a> ·
-        <a href="install.html">Installation Guide</a> ·
-        <a href="verify.html">Verify ISO</a>
-      </div>
-    </nav>
+  <header class="arch-topbar">
+    <div class="arch-topbar-inner">
+      <a class="arch-brand" href="index.html">
+        <span class="arch-mark">f</span>
+        <span>frozixLinux</span>
+      </a>
+      <nav class="arch-nav">
+        <a href="index.html">Home</a>
+        <a href="download.html">Download</a>
+        <a class="active" href="install.html">Install</a>
+        <a href="https://github.com/frozzydoggy/frozixLinux" target="_blank" rel="noopener noreferrer">Repository</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <h1>Installation guide</h1>
-    <p>Pick the workflow that matches how you booted the medium: the <strong>tty1</strong> console or the <strong>frozixDE</strong> live environment.</p>
+  <main class="arch-container">
+    <h1>Installation Guide</h1>
+    <p>Choose your installation path below: <strong>Terminal (tty1)</strong> or <strong>Live Environment (frozixDE)</strong>.</p>
 
     <div class="tabs" role="tablist">
-      <button class="tab" role="tab" data-target="tty1" aria-selected="true">Terminal (tty1)</button>
-      <button class="tab" role="tab" data-target="live" aria-selected="false">Live Environment (frozixDE)</button>
+      <button class="tab-btn" type="button" data-tab="tty1" aria-selected="true">Terminal (tty1)</button>
+      <button class="tab-btn" type="button" data-tab="live" aria-selected="false">Live Environment (frozixDE)</button>
     </div>
 
-    <section id="panel-tty1" class="panel active" role="tabpanel">
-      <h2>Pre-installation (tty1)</h2>
-      <div class="callout">
-        <strong>Tip:</strong> Check firmware mode first. If <code>/sys/firmware/efi/efivars</code> exists, you booted in UEFI mode; otherwise use BIOS/MBR steps.
-      </div>
-      <pre><code>ls /sys/firmware/efi/efivars
+    <section id="panel-tty1" class="tab-panel active">
+      <h2>1. Firmware &amp; Wi-Fi</h2>
+      <div class="code-box"><pre><code>ls /sys/firmware/efi/efivars
 ip link
 rfkill unblock wifi
 iwctl station wlan0 scan
 iwctl station wlan0 connect "YOUR_SSID"
-ping -c 2 archlinux.org</code></pre>
+ping -c 2 archlinux.org</code></pre></div>
 
-      <h2>Partitioning (UEFI GPT)</h2>
-      <pre><code>lsblk -f
+      <h2>2. Partitioning (UEFI GPT)</h2>
+      <div class="code-box"><pre><code>lsblk -f
 parted -s /dev/nvme0n1 mklabel gpt
 parted -s /dev/nvme0n1 mkpart ESP fat32 1MiB 513MiB
 parted -s /dev/nvme0n1 set 1 esp on
-parted -s /dev/nvme0n1 mkpart primary ext4 513MiB 100%</code></pre>
+parted -s /dev/nvme0n1 mkpart primary ext4 513MiB 100%</code></pre></div>
 
-      <h2>Formatting, mounting, and base install</h2>
-      <pre><code>mkfs.fat -F32 /dev/nvme0n1p1
+      <h2>3. Format, Mount, Mirrorlist &amp; Install</h2>
+      <div class="code-box"><pre><code>mkfs.fat -F32 /dev/nvme0n1p1
 mkfs.ext4 /dev/nvme0n1p2
 mount /dev/nvme0n1p2 /mnt
 mount --mkdir /dev/nvme0n1p1 /mnt/boot
 mkdir -p /mnt/etc/pacman.d
-cp /etc/pacman.d/mirrorlist /mnt/etc/pacman.d/mirrorlist 2&gt;/dev/null || true
+cp /etc/pacman.d/mirrorlist /mnt/etc/pacman.d/mirrorlist
 
 frozixinstall-1 || pacstrap -K /mnt base linux linux-firmware networkmanager cinnamon lightdm lightdm-slick-greeter
-genfstab -U /mnt &gt;&gt; /mnt/etc/fstab</code></pre>
+genfstab -U /mnt &gt;&gt; /mnt/etc/fstab</code></pre></div>
 
-      <h2>Chroot and bootloader</h2>
-      <pre><code>arch-chroot /mnt /bin/bash -c '
+      <h2>4. Chroot, Display Manager &amp; GRUB</h2>
+      <div class="code-box"><pre><code>arch-chroot /mnt /bin/bash -c '
   ln -sf /usr/share/zoneinfo/Europe/Vilnius /etc/localtime
   hwclock --systohc
   systemctl enable NetworkManager lightdm
   grub-install --target=x86_64-efi --efi-directory=/boot --bootloader-id=frozixLinux
   grub-mkconfig -o /boot/grub/grub.cfg
-'</code></pre>
+'</code></pre></div>
     </section>
 
-    <section id="panel-live" class="panel" role="tabpanel">
-      <h2>Live Environment (frozixDE)</h2>
-      <ol>
-        <li>Boot the ISO and wait for the <strong>frozixDE</strong> CD hub (inspired by Linux Mint's welcome/installer flow).</li>
-        <li>Connect to Wi-Fi, open <strong>Install frozixLinux</strong>, choose your target disk and desktop (such as <code>cinnamon</code>), and follow the prompts.</li>
-        <li>If the graphical hub fails to start (for example, missing GUI bindings), switch to <code>tty1</code> (<code>Ctrl+Alt+F1</code>) and use the Terminal tab.</li>
-      </ol>
+    <section id="panel-live" class="tab-panel">
+      <div class="arch-card">
+        <h2>frozixDE Live Environment</h2>
+        <p>Boot the ISO into the Mint-inspired CD hub, connect to Wi-Fi, choose your target disk and desktop environment (such as <code>cinnamon</code>), and run the installer. If GUI bindings are missing in an early beta build, press <code>Ctrl+Alt+F1</code> and use the <strong>Terminal (tty1)</strong> tab.</p>
+      </div>
     </section>
   </main>
 
-  <script src="assets/install-guide.js"></script>
+  <footer class="arch-footer">
+    frozixLinux installation guide · <code>tty1</code> &amp; <code>frozixDE</code>
+  </footer>
+  <script src="assets/arch.js"></script>
 </body>
 </html>
