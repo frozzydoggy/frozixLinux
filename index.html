@@ -1,54 +1,62 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>frozixLinux — Arch-based distribution</title>
-  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="assets/arch.css">
 </head>
 <body>
-  <header>
-    <nav class="nav">
-      <a class="brand" href="index.html">frozixLinux</a>
-      <div>
-        <a href="download.html">Download</a> ·
-        <a href="install.html">Installation Guide</a> ·
-        <a href="verify.html">Verify ISO</a> ·
+  <header class="arch-topbar">
+    <div class="arch-topbar-inner">
+      <a class="arch-brand" href="index.html">
+        <span class="arch-mark">f</span>
+        <span>frozixLinux</span>
+      </a>
+      <nav class="arch-nav">
+        <a class="active" href="index.html">Home</a>
+        <a href="download.html">Download</a>
+        <a href="install.html">Install</a>
         <a href="https://github.com/frozzydoggy/frozixLinux" target="_blank" rel="noopener noreferrer">Repository</a>
-      </div>
-    </nav>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <h1>frozixLinux</h1>
-    <p>
-      An independent Arch-based distribution built with <code>archiso</code>. You can boot into the
-      <strong>tty1</strong> console for a hands-on install or use the <strong>frozixDE</strong> live environment
-      when included in the release image.
-    </p>
+  <main class="arch-container">
+    <section class="arch-hero">
+      <h1>frozixLinux</h1>
+      <p>
+        A simplicity-first, Arch-based distribution built with <code>archiso</code>. Boot into the
+        <strong>tty1</strong> console for manual partitioning and <code>pacstrap</code>, or launch the
+        <strong>frozixDE</strong> live environment when included in the release image.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-arch" href="download.html">Get frozixLinux</a>
+        <a class="btn btn-ghost" href="install.html">Installation Guide</a>
+        <a class="btn btn-ghost" href="https://github.com/frozzydoggy/frozixLinux/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
+      </div>
+      <p class="notice" style="margin-top: 1rem; margin-bottom: 0;" data-release-status>Checking latest GitHub Release...</p>
+    </section>
 
-    <div class="actions">
-      <a class="btn btn-primary" href="https://github.com/frozzydoggy/frozixLinux/releases/latest" target="_blank" rel="noopener noreferrer">
-        Download ISO (GitHub Releases)
-      </a>
-      <a class="btn btn-secondary" href="install.html">Read Installation Guide</a>
-      <a class="btn btn-secondary" href="verify.html">Checksums</a>
-    </div>
-    <p id="release-status" class="muted">Checking latest release metadata...</p>
-
-    <div class="callout">
-      <strong>Note:</strong> Large <code>.iso</code> images are attached to GitHub Releases rather than committed
-      directly to Git history.
-    </div>
-
-    <h2>Where to start</h2>
-    <ul>
-      <li><a href="download.html">Download &amp; USB preparation</a> — grab the image, verify <code>SHA256SUMS</code>, and write it to a drive.</li>
-      <li><a href="install.html">Installation guide</a> — compare <strong>Terminal (tty1)</strong> partitioning and <strong>Live Environment (frozixDE)</strong>.</li>
-      <li><a href="verify.html">Verification</a> — confirm file integrity before booting.</li>
-    </ul>
+    <section class="arch-grid">
+      <article class="arch-card">
+        <h2>Download &amp; Checksums</h2>
+        <p>Grab the ISO and <code>SHA256SUMS</code> from GitHub Releases, then verify integrity before flashing USB media.</p>
+      </article>
+      <article class="arch-card">
+        <h2>Terminal (tty1)</h2>
+        <p>Full GPT/UEFI partitioning, mirrorlist preflight checks, <code>pacstrap</code>, <code>fstab</code>, and <code>chroot</code> steps.</p>
+      </article>
+      <article class="arch-card">
+        <h2>Live Environment (frozixDE)</h2>
+        <p>Mint-inspired CD hub workflow with a clean fallback to <code>tty1</code> if GUI bindings are absent.</p>
+      </article>
+    </section>
   </main>
 
-  <script src="assets/release-check.js"></script>
+  <footer class="arch-footer">
+    frozixLinux project · Arch-based ISO via <code>archiso</code> · Releases hosted on GitHub
+  </footer>
+  <script src="assets/arch.js"></script>
 </body>
 </html>
