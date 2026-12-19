@@ -3,100 +3,323 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>frozixLinux — BETA v0.1</title>
+  <title>frozixLinux — Independent Arch-Based Distribution</title>
+  <link rel="icon" href="assets/logo.png">
   <style>
     :root {
-      --bg: #f0f9ff;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --muted: #334155;
+      --bar: #0b192c;
+      --bar-hover: #16324f;
       --accent: #0284c7;
-      --border: #bae6fd;
+      --accent-soft: #e0f2fe;
+      --bg: #eef4f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --line: #cbd5e1;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: "DejaVu Sans", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      background:
-        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.28), transparent 45%),
-        radial-gradient(circle at 85% 20%, rgba(125, 211, 252, 0.22), transparent 50%),
-        linear-gradient(180deg, #e0f2fe 0%, var(--bg) 45%, #ffffff 100%);
-      min-height: 100vh;
+      line-height: 1.55;
     }
-    main {
-      max-width: 760px;
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: var(--bar);
+      color: #f8fafc;
+      border-bottom: 3px solid var(--accent);
+    }
+    .topbar-inner {
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 4rem 1.5rem;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 54px;
+      flex-wrap: wrap;
     }
-    header {
-      margin-bottom: 2.5rem;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
     }
-    .badge {
-      display: inline-block;
-      padding: 0.25rem 0.7rem;
-      border-radius: 999px;
-      background: #e0f2fe;
-      color: #0369a1;
-      font-size: 0.85rem;
-      font-weight: 600;
-      border: 1px solid var(--border);
+    .brand img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      border-radius: 4px;
+      background: #ffffff;
+      padding: 2px;
+    }
+    .brand-fallback {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    nav {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: #cbd5e1;
+      font-size: 0.9rem;
+      padding: 6px 10px;
+      border-radius: 3px;
+    }
+    nav a:hover {
+      background: var(--bar-hover);
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 22px auto 48px;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .wrap { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--accent);
+      padding: 18px 20px;
+      margin-bottom: 18px;
     }
     h1 {
-      margin: 0.75rem 0 0.25rem;
-      font-size: 2.4rem;
-      letter-spacing: -0.02em;
+      margin: 0 0 6px;
+      font-size: 1.65rem;
+      color: #0f172a;
     }
-    .tagline {
-      margin: 0;
+    .subtitle {
+      margin: 0 0 14px;
       color: var(--muted);
-      font-size: 1.1rem;
-    }
-    section {
-      background: rgba(255, 255, 255, 0.82);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.5rem 1.75rem;
-      margin-bottom: 1.25rem;
+      font-size: 0.98rem;
     }
     h2 {
-      margin: 0 0 0.6rem;
-      font-size: 1.2rem;
-      color: var(--accent);
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+      color: #0f172a;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 6px;
     }
-    p { margin: 0; color: var(--text); }
+    p { margin: 0 0 10px; }
+    p:last-child { margin-bottom: 0; }
+    ul { margin: 8px 0 0; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+
+    .news-item {
+      padding: 10px 0;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .news-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .news-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .tag {
+      background: var(--accent-soft);
+      color: #0369a1;
+      padding: 1px 7px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+
+    .side-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+    .side-title {
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .side-body {
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+    .side-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .side-list li {
+      padding: 4px 0;
+      border-bottom: 1px solid #f1f5f9;
+      margin: 0;
+    }
+    .side-list li:last-child { border-bottom: 0; }
+    .pill-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill {
+      font-size: 0.8rem;
+      padding: 3px 8px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 3px;
+    }
+
+    footer {
+      max-width: 1120px;
+      margin: 0 auto 32px;
+      padding: 0 16px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
   </style>
 </head>
 <body>
-  <main>
-    <header>
-      <span class="badge">BETA v0.1 · Arch Base</span>
-      <h1>frozixLinux</h1>
-      <p class="tagline">An independent, macOS-inspired desktop direction built around role profiles and visual presets.</p>
-    </header>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <img src="assets/logo.png" alt="frozixLinux logo" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-grid';">
+        <span class="brand-fallback" style="display:none;">FL</span>
+        <span>frozixLinux</span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#description">Description</a>
+        <a href="#background">Background</a>
+        <a href="#usefulness">Why It's Useful</a>
+        <a href="#profiles">Profiles</a>
+        <a href="https://github.com/frozzydoggy/frozixLinux">Repo</a>
+      </nav>
+    </div>
+  </header>
 
-    <section id="description">
-      <h2>Description</h2>
-      <p>
-        frozixLinux BETA v0.1 is an Arch-based Linux distribution assembled with <code>archiso</code> and
-        paired with <code>frozixDE</code>, a custom desktop session designed for clear visual hierarchy and
-        guided setup. It organizes environments around personality profiles—including kids/school workflows,
-        general study, work, gaming with explicit GPU driver selection, and minimal setups—backed by
-        swappable theme presets starting with Light Blue &amp; White.
-      </p>
-    </section>
+  <main class="wrap">
+    <div>
+      <section class="panel" id="description">
+        <h1>frozixLinux — Independent &amp; Profile-Driven</h1>
+        <p class="subtitle">BETA v0.1 · Arch-based media &amp; <code>frozixDE</code> desktop direction</p>
+        <p>
+          <strong>frozixLinux</strong> is an independent Linux distribution built on Arch packages via
+          <code>archiso</code>, paired with <code>frozixDE</code>—a custom desktop session aimed at clear
+          navigation, predictable visual presets, and guided setup without dropping users into a raw console.
+        </p>
+        <p>
+          Rather than forcing every machine into one rigid bundle, it separates base live media from
+          role-based post-boot profiles so systems stay leaner and easier to audit.
+        </p>
+      </section>
 
-    <section id="background">
-      <h2>Background</h2>
-      <p>
-        The project started as a hands-on systems engineering effort to explore reproducible live media,
-        custom session layers, and low-friction onboarding without relying on a raw console trap. It is
-        published in beta for personal hardware, homelabs, and isolated VM evaluation, with formal
-        installation documentation intentionally held back until ISO builds and boot checks are locked in.
-      </p>
-    </section>
+      <section class="panel" id="background">
+        <h2>Background</h2>
+        <p>
+          Developed as a hands-on systems engineering project, frozixLinux grew out of building reproducible
+          live images, custom session layers, and low-overhead desktop utilities. BETA v0.1 focuses on
+          verifying ISO integrity, NVMe-backed build workflows, and theme consistency before publishing
+          formal installation guides or release checksums.
+        </p>
+      </section>
+
+      <section class="panel" id="usefulness">
+        <h2>Why frozixLinux Can Be Useful</h2>
+        <ul>
+          <li><strong>Predictable starting points:</strong> Role profiles reduce repetitive manual package lists when spinning up test machines or homelab nodes.</li>
+          <li><strong>Visual continuity:</strong> Built-in presets (default Light Blue &amp; White, Aurora, Sky Blue, Navy Blue, Frost Slate, Polar Night) keep desktop ergonomics consistent.</li>
+          <li><strong>Lab &amp; club evaluation:</strong> Useful for VMs, spare hardware, and experimenting with custom Arch-based desktop workflows—while staying honest that full school-district MDM/fleet support is outside BETA v0.1 scope.</li>
+          <li><strong>Inspectable tooling:</strong> Scripts and configs live openly in the repository so reviewers and admins can verify what runs.</li>
+        </ul>
+      </section>
+
+      <section class="panel" id="profiles">
+        <h2>Status &amp; Profiles</h2>
+        <div class="news-item">
+          <div class="news-meta">
+            <span class="tag">BETA v0.1</span>
+            <span>Active Build Verification</span>
+          </div>
+          <strong>Desktop &amp; Server Roles</strong>
+          <p>Supports <code>kids_school</code>, <code>school</code>, <code>work</code>, <code>gaming</code> (with explicit GPU driver selection), and <code>nothing</code> profiles alongside a minimal server path.</p>
+        </div>
+        <div class="news-item">
+          <div class="news-meta">
+            <span class="tag">Docs</span>
+            <span>Planned Next</span>
+          </div>
+          <strong>Installation Guide &amp; Checksums</strong>
+          <p>Held back until VM boot tests and GUI installer checks pass end-to-end.</p>
+        </div>
+      </section>
+    </div>
+
+    <aside>
+      <div class="side-box">
+        <div class="side-title">Project Snapshot</div>
+        <div class="side-body">
+          <ul class="side-list">
+            <li><strong>Base:</strong> Arch (<code>archiso</code>)</li>
+            <li><strong>Session:</strong> <code>frozixDE</code></li>
+            <li><strong>Stage:</strong> BETA v0.1</li>
+            <li><strong>Install Guide:</strong> Pending VM sign-off</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="side-box">
+        <div class="side-title">Theme Presets</div>
+        <div class="side-body">
+          <div class="pill-grid">
+            <span class="pill">Light Blue &amp; White</span>
+            <span class="pill">Aurora</span>
+            <span class="pill">Sky Blue</span>
+            <span class="pill">Navy Blue</span>
+            <span class="pill">Frost Slate</span>
+            <span class="pill">Polar Night</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-box">
+        <div class="side-title">Developer Links</div>
+        <div class="side-body">
+          <ul class="side-list">
+            <li><a href="https://github.com/frozzydoggy/frozixLinux">GitHub Repository</a></li>
+            <li><a href="#description">Architecture Notes</a></li>
+            <li><a href="#usefulness">Evaluation Scope</a></li>
+          </ul>
+        </div>
+      </div>
+    </aside>
   </main>
+
+  <footer>
+    frozixLinux BETA v0.1 · Independent distribution project · Not affiliated with or endorsed by Arch Linux.
+  </footer>
 </body>
 </html>
