@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Install frozixLinux</title>
+  <style>
+    :root { --bg: #0c1117; --panel: #151d27; --text: #e6edf3; --muted: #9fb0c2; --accent: #4cc9f0; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1rem 0 0.5rem; }
+    .btn { display: inline-block; padding: 0.7rem 1.1rem; border-radius: 8px; text-decoration: none; font-weight: 600; }
+    .btn-primary { background: var(--accent); color: #071018; }
+    .btn-secondary { background: var(--panel); color: var(--text); border: 1px solid #2b3a4a; }
+    .tabs { display: flex; gap: 0.5rem; margin: 1.5rem 0 0.75rem; }
+    .tab { padding: 0.65rem 1rem; border: 1px solid #2b3a4a; background: var(--panel); color: var(--text); border-radius: 8px; cursor: pointer; }
+    .tab[aria-selected="true"] { border-color: var(--accent); outline: 2px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+    .panel { display: none; background: var(--panel); border: 1px solid #243242; border-radius: 12px; padding: 1.25rem; }
+    .panel.active { display: block; }
+    pre { position: relative; background: #090d12; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    .copy-btn { position: absolute; top: 0.5rem; right: 0.5rem; font-size: 0.8rem; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>Install frozixLinux</h1>
+    <p>Download the ISO from the repository Releases page, then install via <strong>Terminal (tty1)</strong> or the <strong>Live Environment (frozixDE)</strong>.</p>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="https://github.com/frozzydoggy/frozixLinux/releases/latest" target="_blank" rel="noopener noreferrer">
+        Download ISO (Repository Releases)
+      </a>
+      <a class="btn btn-secondary" href="https://github.com/frozzydoggy/frozixLinux" target="_blank" rel="noopener noreferrer">
+        Open Repository
+      </a>
+    </div>
+    <p id="release-status">Checking latest release metadata...</p>
+
+    <div class="tabs" role="tablist" aria-label="Installation mode">
+      <button class="tab" role="tab" data-target="tty1" aria-selected="true">Terminal (tty1)</button>
+      <button class="tab" role="tab" data-target="live" aria-selected="false">Live Environment (frozixDE)</button>
+    </div>
+
+    <section id="panel-tty1" class="panel active" role="tabpanel">
+      <h2>Terminal (tty1) Partitioning &amp; Install</h2>
+      <pre><code>ip link
+rfkill unblock wifi
+iwctl station wlan0 scan
+iwctl station wlan0 connect "YOUR_SSID"
+
+lsblk -f
+parted -s /dev/nvme0n1 mklabel gpt
+parted -s /dev/nvme0n1 mkpart ESP fat32 1MiB 513MiB
+parted -s /dev/nvme0n1 set 1 esp on
+parted -s /dev/nvme0n1 mkpart primary ext4 513MiB 100%
+
+mkfs.fat -F32 /dev/nvme0n1p1
+mkfs.ext4 /dev/nvme0n1p2
+mount /dev/nvme0n1p2 /mnt
+mkdir -p /mnt/boot /mnt/etc/pacman.d
+mount /dev/nvme0n1p1 /mnt/boot
+cp /etc/pacman.d/mirrorlist /mnt/etc/pacman.d/mirrorlist 2&gt;/dev/null || true
+
+frozixinstall-1 || pacstrap -K /mnt base linux linux-firmware networkmanager cinnamon lightdm lightdm-slick-greeter
+genfstab -U /mnt &gt;&gt; /mnt/etc/fstab</code></pre>
+    </section>
+
+    <section id="panel-live" class="panel" role="tabpanel">
+      <h2>Live Environment (frozixDE)</h2>
+      <ol>
+        <li>Boot the ISO into the Mint-inspired <strong>frozixDE</strong> CD hub.</li>
+        <li>Connect to Wi-Fi, choose <strong>Install frozixLinux</strong>, select your disk and desktop (e.g. <code>cinnamon</code>), and run the install.</li>
+        <li>If the GUI hub isn't available, press <code>Ctrl+Alt+F1</code> and follow the <strong>Terminal (tty1)</strong> tab.</li>
+      </ol>
+    </section>
+  </main>
+  <script src="assets/install-guide.js"></script>
+  <script src="assets/release-check.js"></script>
+</body>
+</html>
