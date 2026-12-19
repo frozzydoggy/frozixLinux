@@ -17,6 +17,7 @@
         <a class="active" href="index.html">Home</a>
         <a href="download.html">Download</a>
         <a href="install.html">Install</a>
+        <a href="verify.html">Verify</a>
         <a href="https://github.com/frozzydoggy/frozixLinux" target="_blank" rel="noopener noreferrer">Repository</a>
       </nav>
     </div>
@@ -26,13 +27,14 @@
     <section class="arch-hero">
       <h1>frozixLinux</h1>
       <p>
-        A simplicity-first, Arch-based distribution built with <code>archiso</code>. Boot into the
-        <strong>tty1</strong> console for manual partitioning and <code>pacstrap</code>, or launch the
+        An Arch-based distribution built with <code>archiso</code>. Boot into the
+        <strong>tty1</strong> console for manual partitioning and <code>pacstrap</code>, or use the
         <strong>frozixDE</strong> live environment when included in the release image.
       </p>
       <div class="btn-row">
-        <a class="btn btn-arch" href="download.html">Get frozixLinux</a>
+        <a class="btn btn-arch" href="download.html">Download</a>
         <a class="btn btn-ghost" href="install.html">Installation Guide</a>
+        <a class="btn btn-ghost" href="verify.html">Verify ISO</a>
         <a class="btn btn-ghost" href="https://github.com/frozzydoggy/frozixLinux/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
       </div>
       <p class="notice" style="margin-top: 1rem; margin-bottom: 0;" data-release-status>Checking latest GitHub Release...</p>
@@ -41,21 +43,21 @@
     <section class="arch-grid">
       <article class="arch-card">
         <h2>Download &amp; Checksums</h2>
-        <p>Grab the ISO and <code>SHA256SUMS</code> from GitHub Releases, then verify integrity before flashing USB media.</p>
+        <p>Grab the ISO and <code>SHA256SUMS</code> from GitHub Releases, then check integrity on <a href="verify.html">Verify</a> before flashing.</p>
       </article>
       <article class="arch-card">
         <h2>Terminal (tty1)</h2>
-        <p>Full GPT/UEFI partitioning, mirrorlist preflight checks, <code>pacstrap</code>, <code>fstab</code>, and <code>chroot</code> steps.</p>
+        <p>UEFI/GPT partitioning, mirrorlist preflight checks, <code>pacstrap</code>, <code>fstab</code>, and <code>chroot</code> steps.</p>
       </article>
       <article class="arch-card">
         <h2>Live Environment (frozixDE)</h2>
-        <p>Mint-inspired CD hub workflow with a clean fallback to <code>tty1</code> if GUI bindings are absent.</p>
+        <p>Mint-inspired CD hub workflow with a fallback to <code>tty1</code> (<code>Ctrl+Alt+F1</code>) if GUI bindings are missing.</p>
       </article>
     </section>
   </main>
 
   <footer class="arch-footer">
-    frozixLinux project · Arch-based ISO via <code>archiso</code> · Releases hosted on GitHub
+    frozixLinux · Built with <code>archiso</code> · Releases on GitHub
   </footer>
   <script src="assets/arch.js"></script>
 </body>
