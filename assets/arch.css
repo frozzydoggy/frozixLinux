@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Ubuntu:wght@400;500;700&display=swap");
+
 :root {
   --arch-bg: #11161d;
   --arch-panel: #18202b;
@@ -18,18 +20,21 @@ html, body {
   padding: 0;
   background: var(--arch-bg);
   color: var(--arch-text);
-  font-family: "Inter", "Noto Sans", system-ui, -apple-system, sans-serif;
+  font-family: "Ubuntu", system-ui, -apple-system, sans-serif;
+  font-weight: 400;
   line-height: 1.6;
 }
+
+strong, b { font-weight: 500; }
 
 a { color: var(--arch-blue-hover); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
 code, pre {
-  font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 400;
 }
 
-/* Top Arch-style bar */
 .arch-topbar {
   background: #0c1015;
   border-bottom: 3px solid var(--arch-blue);
@@ -51,9 +56,8 @@ code, pre {
   align-items: center;
   gap: 0.65rem;
   color: #fff;
-  font-weight: 700;
+  font-weight: 500;
   font-size: 1.15rem;
-  letter-spacing: -0.01em;
 }
 
 .arch-mark {
@@ -64,7 +68,7 @@ code, pre {
   border-radius: 4px;
   background: var(--arch-blue);
   color: #071018;
-  font-weight: 900;
+  font-weight: 700;
 }
 
 .arch-nav {
@@ -74,11 +78,10 @@ code, pre {
   font-size: 0.95rem;
 }
 
-.arch-nav a { color: var(--arch-muted); }
+.arch-nav a { color: var(--arch-muted); font-weight: 400; }
 .arch-nav a:hover, .arch-nav a.active { color: #fff; text-decoration: none; }
 .arch-nav a.active { border-bottom: 2px solid var(--arch-blue); padding-bottom: 2px; }
 
-/* Layout */
 .arch-container {
   max-width: 1040px;
   margin: 0 auto;
@@ -94,7 +97,7 @@ code, pre {
   margin-bottom: 2rem;
 }
 
-.arch-hero h1 { margin: 0 0 0.5rem; font-size: 2rem; }
+.arch-hero h1 { margin: 0 0 0.5rem; font-size: 2rem; font-weight: 500; }
 .arch-hero p { margin: 0 0 1.1rem; color: var(--arch-muted); max-width: 72ch; }
 
 .btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
@@ -105,7 +108,7 @@ code, pre {
   gap: 0.45rem;
   padding: 0.65rem 1.15rem;
   border-radius: 4px;
-  font-weight: 600;
+  font-weight: 500;
   font-size: 0.95rem;
   border: 1px solid transparent;
   cursor: pointer;
@@ -130,10 +133,9 @@ code, pre {
   padding: 1.15rem 1.25rem;
 }
 
-.arch-card h2, .arch-card h3 { margin: 0 0 0.45rem; font-size: 1.1rem; }
+.arch-card h2, .arch-card h3 { margin: 0 0 0.45rem; font-size: 1.1rem; font-weight: 500; }
 .arch-card p { margin: 0; color: var(--arch-muted); font-size: 0.95rem; }
 
-/* Arch-style downloads table */
 .arch-table-wrap {
   overflow-x: auto;
   border: 1px solid var(--arch-border);
@@ -158,12 +160,11 @@ table.arch-table td {
 table.arch-table th {
   background: var(--arch-panel-2);
   color: #fff;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 table.arch-table tr:last-child td { border-bottom: 0; }
 
-/* Callouts */
 .notice {
   background: var(--arch-panel);
   border: 1px solid var(--arch-border);
@@ -175,7 +176,6 @@ table.arch-table tr:last-child td { border-bottom: 0; }
 
 .notice.warn { border-left-color: var(--arch-warn); }
 
-/* Tabs */
 .tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0 0.75rem; }
 .tab-btn {
   background: var(--arch-panel);
@@ -183,7 +183,8 @@ table.arch-table tr:last-child td { border-bottom: 0; }
   border: 1px solid var(--arch-border);
   padding: 0.6rem 1rem;
   border-radius: 4px;
-  font-weight: 600;
+  font-family: "Ubuntu", system-ui, sans-serif;
+  font-weight: 500;
   cursor: pointer;
 }
 .tab-btn[aria-selected="true"] {
@@ -195,7 +196,6 @@ table.arch-table tr:last-child td { border-bottom: 0; }
 .tab-panel { display: none; }
 .tab-panel.active { display: block; }
 
-/* Code blocks + copy */
 .code-box {
   position: relative;
   margin: 0.75rem 0 1.25rem;
