@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Download — frozixLinux</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="index.html">frozixLinux</a>
+      <div>
+        <a href="download.html">Download</a> ·
+        <a href="install.html">Installation Guide</a> ·
+        <a href="verify.html">Verify ISO</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Download frozixLinux</h1>
+    <p>
+      Images are published as assets on the
+      <a href="https://github.com/frozzydoggy/frozixLinux/releases/latest" target="_blank" rel="noopener noreferrer">latest GitHub Release</a>.
+      Download both the <code>.iso</code> file and <code>SHA256SUMS</code> from the same release.
+    </p>
+    <p id="release-status" class="muted">Checking latest release metadata...</p>
+
+    <h2>Prepare the installation medium</h2>
+    <p>Replace <code>/dev/sdX</code> with your USB flash drive (not a partition like <code>sdb1</code>):</p>
+    <pre><code>lsblk -d -o NAME,SIZE,MODEL,TRAN
+sudo dd bs=4M if=frozixlinux-x86_64.iso of=/dev/sdX conv=fsync status=progress</code></pre>
+
+    <div class="callout warn">
+      <strong>Warning:</strong> <code>dd</code> overwrites the target device immediately. Double-check the drive name before running it.
+    </div>
+  </main>
+
+  <script src="assets/install-guide.js"></script>
+  <script src="assets/release-check.js"></script>
+</body>
+</html>
