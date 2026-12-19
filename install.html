@@ -17,6 +17,7 @@
         <a href="index.html">Home</a>
         <a href="download.html">Download</a>
         <a class="active" href="install.html">Install</a>
+        <a href="verify.html">Verify</a>
         <a href="https://github.com/frozzydoggy/frozixLinux" target="_blank" rel="noopener noreferrer">Repository</a>
       </nav>
     </div>
@@ -24,7 +25,7 @@
 
   <main class="arch-container">
     <h1>Installation Guide</h1>
-    <p>Choose your installation path below: <strong>Terminal (tty1)</strong> or <strong>Live Environment (frozixDE)</strong>.</p>
+    <p>Choose your installation path below: Terminal (tty1) or Live Environment (frozixDE).</p>
 
     <div class="tabs" role="tablist">
       <button class="tab-btn" type="button" data-tab="tty1" aria-selected="true">Terminal (tty1)</button>
@@ -32,7 +33,7 @@
     </div>
 
     <section id="panel-tty1" class="tab-panel active">
-      <h2>1. Firmware &amp; Wi-Fi</h2>
+      <h2>1. Firmware and Wi-Fi</h2>
       <div class="code-box"><pre><code>ls /sys/firmware/efi/efivars
 ip link
 rfkill unblock wifi
@@ -47,7 +48,7 @@ parted -s /dev/nvme0n1 mkpart ESP fat32 1MiB 513MiB
 parted -s /dev/nvme0n1 set 1 esp on
 parted -s /dev/nvme0n1 mkpart primary ext4 513MiB 100%</code></pre></div>
 
-      <h2>3. Format, Mount, Mirrorlist &amp; Install</h2>
+      <h2>3. Format, mount, mirrorlist, and install</h2>
       <div class="code-box"><pre><code>mkfs.fat -F32 /dev/nvme0n1p1
 mkfs.ext4 /dev/nvme0n1p2
 mount /dev/nvme0n1p2 /mnt
@@ -58,7 +59,7 @@ cp /etc/pacman.d/mirrorlist /mnt/etc/pacman.d/mirrorlist
 frozixinstall-1 || pacstrap -K /mnt base linux linux-firmware networkmanager cinnamon lightdm lightdm-slick-greeter
 genfstab -U /mnt &gt;&gt; /mnt/etc/fstab</code></pre></div>
 
-      <h2>4. Chroot, Display Manager &amp; GRUB</h2>
+      <h2>4. Chroot, display manager, and GRUB</h2>
       <div class="code-box"><pre><code>arch-chroot /mnt /bin/bash -c '
   ln -sf /usr/share/zoneinfo/Europe/Vilnius /etc/localtime
   hwclock --systohc
@@ -71,13 +72,13 @@ genfstab -U /mnt &gt;&gt; /mnt/etc/fstab</code></pre></div>
     <section id="panel-live" class="tab-panel">
       <div class="arch-card">
         <h2>frozixDE Live Environment</h2>
-        <p>Boot the ISO into the Mint-inspired CD hub, connect to Wi-Fi, choose your target disk and desktop environment (such as <code>cinnamon</code>), and run the installer. If GUI bindings are missing in an early beta build, press <code>Ctrl+Alt+F1</code> and use the <strong>Terminal (tty1)</strong> tab.</p>
+        <p>Boot the ISO into the Mint-inspired CD hub, connect to Wi-Fi, choose your target disk and desktop environment (such as cinnamon), and run the installer. If GUI bindings are missing in an early beta build, press Ctrl+Alt+F1 and use the Terminal (tty1) tab.</p>
       </div>
     </section>
   </main>
 
   <footer class="arch-footer">
-    frozixLinux installation guide · <code>tty1</code> &amp; <code>frozixDE</code>
+    frozixLinux installation guide · tty1 and frozixDE
   </footer>
   <script src="assets/arch.js"></script>
 </body>
