@@ -1,250 +1,54 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>frozixLinux — Independent Profile-Driven Distribution</title>
-  <link rel="icon" href="assets/logo.png">
-  <style>
-    :root {
-      --bar: #0b192c;
-      --bar-hover: #16324f;
-      --accent: #0284c7;
-      --accent-soft: #e0f2fe;
-      --bg: #eef4f9;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #475569;
-      --line: #cbd5e1;
-      --code-bg: #f1f5f9;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: "DejaVu Sans", system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-    }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    code, pre {
-      font-family: "DejaVu Sans Mono", ui-monospace, monospace;
-      background: var(--code-bg);
-      border: 1px solid #e2e8f0;
-      border-radius: 3px;
-    }
-    code { padding: 1px 5px; font-size: 0.9em; word-break: break-all; }
-    pre { padding: 10px 12px; overflow-x: auto; font-size: 0.85rem; margin: 8px 0; }
-
-    .topbar {
-      background: var(--bar);
-      color: #f8fafc;
-      border-bottom: 3px solid var(--accent);
-    }
-    .topbar-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      min-height: 54px;
-      flex-wrap: wrap;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 1.15rem;
-    }
-    .brand img {
-      width: 28px;
-      height: 28px;
-      object-fit: contain;
-      border-radius: 4px;
-      background: #ffffff;
-      padding: 2px;
-    }
-    nav { display: flex; gap: 4px; flex-wrap: wrap; }
-    nav a { color: #cbd5e1; font-size: 0.9rem; padding: 6px 10px; border-radius: 3px; }
-    nav a:hover { background: var(--bar-hover); color: #fff; text-decoration: none; }
-
-    .wrap {
-      max-width: 1120px;
-      margin: 22px auto 48px;
-      padding: 0 16px;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 290px;
-      gap: 22px;
-      align-items: start;
-    }
-    @media (max-width: 860px) { .wrap { grid-template-columns: 1fr; } }
-
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-top: 3px solid var(--accent);
-      padding: 18px 20px;
-      margin-bottom: 18px;
-    }
-    h1 { margin: 0 0 6px; font-size: 1.65rem; color: #0f172a; }
-    h2 {
-      margin: 0 0 10px;
-      font-size: 1.15rem;
-      color: #0f172a;
-      border-bottom: 1px solid #e2e8f0;
-      padding-bottom: 6px;
-    }
-    .subtitle { margin: 0 0 14px; color: var(--muted); font-size: 0.95rem; }
-    ol, ul { margin: 8px 0 0; padding-left: 20px; }
-    li { margin-bottom: 6px; }
-
-    .side-box { background: var(--card); border: 1px solid var(--line); margin-bottom: 16px; }
-    .side-title {
-      background: #e2e8f0;
-      color: #0f172a;
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 8px 12px;
-      border-bottom: 1px solid var(--line);
-    }
-    .side-body { padding: 10px 12px; font-size: 0.88rem; }
-    .side-list { list-style: none; margin: 0; padding: 0; }
-    .side-list li { padding: 4px 0; border-bottom: 1px solid #f1f5f9; }
-    .side-list li:last-child { border-bottom: 0; }
-    .pill-grid { display: flex; flex-wrap: wrap; gap: 5px; }
-    .pill {
-      font-size: 0.78rem;
-      padding: 2px 7px;
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
-      border-radius: 3px;
-    }
-    footer {
-      max-width: 1120px;
-      margin: 0 auto 32px;
-      padding: 0 16px;
-      color: var(--muted);
-      font-size: 0.85rem;
-      text-align: center;
-    }
-  </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>frozixLinux — Arch-based distribution</title>
+  <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="./">
-        <img src="assets/logo.png" alt="frozixLinux logo">
-        <span>frozixLinux</span>
-      </a>
-      <nav>
-        <a href="#overview">Overview</a>
-        <a href="#download">SHA-256</a>
-        <a href="#install">Install Guide</a>
-        <a href="#envs">25 Environments</a>
-        <a href="https://github.com/frozzydoggy/frozixLinux">Repo</a>
-      </nav>
-    </div>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="index.html">frozixLinux</a>
+      <div>
+        <a href="download.html">Download</a> ·
+        <a href="install.html">Installation Guide</a> ·
+        <a href="verify.html">Verify ISO</a> ·
+        <a href="https://github.com/frozzydoggy/frozixLinux" target="_blank" rel="noopener noreferrer">Repository</a>
+      </div>
+    </nav>
   </header>
 
-  <main class="wrap">
-    <div>
-      <section class="panel" id="overview">
-        <h1>frozixLinux — Independent &amp; Profile-Driven</h1>
-        <p class="subtitle">BETA v0.1 · Powered by <code>frozixDE</code> &amp; role-based setup</p>
-        <p>
-          <strong>frozixLinux</strong> is an independent Linux distribution designed around clean
-          visual presets, guided setup via the <strong>frozixDE CD Hub</strong>, and modular role
-          profiles (<code>kids_school</code>, <code>school</code>, <code>work</code>, <code>gaming</code>,
-          and <code>nothing</code>) so every machine starts leaner and easier to inspect.
-        </p>
-        <p><strong>Hardware Test Status:</strong> BETA v0.1 live USB boot verified on real Dell laptop hardware (2026-12-19).</p>
-      </section>
+  <main>
+    <h1>frozixLinux</h1>
+    <p>
+      An independent Arch-based distribution built with <code>archiso</code>. You can boot into the
+      <strong>tty1</strong> console for a hands-on install or use the <strong>frozixDE</strong> live environment
+      when included in the release image.
+    </p>
 
-      <section class="panel" id="download">
-        <h2>Release Verification &amp; SHA-256</h2>
-        <p><strong>ISO:</strong> <code>frozixlinux-0.1-beta-x86_64.iso</code> (1.7 GB)</p>
-        <p><strong>SHA-256 Checksum:</strong></p>
-        <pre>a1c7530b51d2fbb6890ae577d77816e4fd6d82de7ef7a703d253e90ac77829bc  frozixlinux-0.1-beta-x86_64.iso</pre>
-        <p>Verify locally after downloading:</p>
-        <pre>sha256sum frozixlinux-0.1-beta-x86_64.iso</pre>
-      </section>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://github.com/frozzydoggy/frozixLinux/releases/latest" target="_blank" rel="noopener noreferrer">
+        Download ISO (GitHub Releases)
+      </a>
+      <a class="btn btn-secondary" href="install.html">Read Installation Guide</a>
+      <a class="btn btn-secondary" href="verify.html">Checksums</a>
+    </div>
+    <p id="release-status" class="muted">Checking latest release metadata...</p>
 
-      <section class="panel" id="install">
-        <h2>Installation Guide (Live USB)</h2>
-        <ol>
-          <li><strong>Verify the ISO:</strong> Match the output of <code>sha256sum</code> against the checksum above.</li>
-          <li><strong>Flash to USB:</strong> Write the image using <strong>balenaEtcher</strong> (or <code>sudo dd if=frozixlinux-0.1-beta-x86_64.iso of=/dev/sdX bs=4M status=progress conv=fsync</code>).</li>
-          <li><strong>Boot the Live Session:</strong> Select your USB stick in your PC's boot menu (F12/Esc/Del) and test networking, display, and keyboard input first.</li>
-          <li><strong>Configure via frozixDE Hub:</strong> Create your username (added to <code>wheel</code>/sudo), hostname, partitions, role profile, and choose one of up to 25 environments.</li>
-          <li><strong>Terminal Option:</strong> Anytime after boot, run <code>frozix-de list</code> or <code>frozix-de install &lt;name&gt;</code> to add or switch environments.</li>
-        </ol>
-      </section>
-
-      <section class="panel" id="envs">
-        <h2>25 Supported Environments (<code>frozix-de</code>)</h2>
-        <p><strong>Full Desktops (10):</strong></p>
-        <div class="pill-grid">
-          <span class="pill">xfce4</span><span class="pill">plasma</span><span class="pill">gnome</span><span class="pill">cinnamon</span><span class="pill">mate</span>
-          <span class="pill">budgie</span><span class="pill">lxqt</span><span class="pill">lxde</span><span class="pill">deepin</span><span class="pill">cosmic</span>
-        </div>
-        <p style="margin-top:10px;"><strong>Tiling &amp; Wayland (8):</strong></p>
-        <div class="pill-grid">
-          <span class="pill">hyprland</span><span class="pill">sway</span><span class="pill">river</span><span class="pill">niri</span>
-          <span class="pill">wayfire</span><span class="pill">i3-wm</span><span class="pill">bspwm</span><span class="pill">awesome</span>
-        </div>
-        <p style="margin-top:10px;"><strong>Lightweight / Retro WMs (7):</strong></p>
-        <div class="pill-grid">
-          <span class="pill">openbox</span><span class="pill">fluxbox</span><span class="pill">icewm</span><span class="pill">jwm</span>
-          <span class="pill">herbstluftwm</span><span class="pill">qtile</span><span class="pill">dwm</span>
-        </div>
-      </section>
+    <div class="callout">
+      <strong>Note:</strong> Large <code>.iso</code> images are attached to GitHub Releases rather than committed
+      directly to Git history.
     </div>
 
-    <aside>
-      <div class="side-box">
-        <div class="side-title">Project Snapshot</div>
-        <div class="side-body">
-          <ul class="side-list">
-            <li><strong>Stage:</strong> BETA v0.1</li>
-            <li><strong>ISO Size:</strong> 1.7 GB</li>
-            <li><strong>Session:</strong> <code>frozixDE</code></li>
-            <li><strong>Environments:</strong> 25 via <code>frozix-de</code></li>
-          </ul>
-        </div>
-      </div>
-      <div class="side-box">
-        <div class="side-title">Theme Presets</div>
-        <div class="side-body">
-          <div class="pill-grid">
-            <span class="pill">Light Blue &amp; White</span>
-            <span class="pill">Aurora</span>
-            <span class="pill">Sky Blue</span>
-            <span class="pill">Navy Blue</span>
-            <span class="pill">Frost Slate</span>
-            <span class="pill">Polar Night</span>
-          </div>
-        </div>
-      </div>
-      <div class="side-box">
-        <div class="side-title">Links</div>
-        <div class="side-body">
-          <ul class="side-list">
-            <li><a href="https://github.com/frozzydoggy/frozixLinux">GitHub Repository</a></li>
-            <li><a href="#download">SHA-256 Checksum</a></li>
-            <li><a href="#install">Installation Guide</a></li>
-          </ul>
-        </div>
-      </div>
-    </aside>
+    <h2>Where to start</h2>
+    <ul>
+      <li><a href="download.html">Download &amp; USB preparation</a> — grab the image, verify <code>SHA256SUMS</code>, and write it to a drive.</li>
+      <li><a href="install.html">Installation guide</a> — compare <strong>Terminal (tty1)</strong> partitioning and <strong>Live Environment (frozixDE)</strong>.</li>
+      <li><a href="verify.html">Verification</a> — confirm file integrity before booting.</li>
+    </ul>
   </main>
 
-  <footer>
-    frozixLinux BETA v0.1 · Independent distribution project.
-  </footer>
+  <script src="assets/release-check.js"></script>
 </body>
 </html>
