@@ -1,43 +1,133 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Download — frozixLinux</title>
-  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="assets/arch.css">
 </head>
 <body>
-  <header>
-    <nav class="nav">
-      <a class="brand" href="index.html">frozixLinux</a>
-      <div>
-        <a href="download.html">Download</a> ·
-        <a href="install.html">Installation Guide</a> ·
-        <a href="verify.html">Verify ISO</a>
-      </div>
-    </nav>
+  <header class="arch-topbar">
+    <div class="arch-topbar-inner">
+      <a class="arch-brand" href="index.html">
+        <span class="arch-mark">f</span>
+        <span>frozixLinux</span>
+      </a>
+      <nav class="arch-nav">
+        <a href="index.html">Home</a>
+        <a class="active" href="download.html">Download</a>
+        <a href="install.html">Install</a>
+        <a href="https://github.com/frozzydoggy/frozixLinux" target="_blank" rel="noopener noreferrer">Repository</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
+  <main class="arch-container">
     <h1>Download frozixLinux</h1>
-    <p>
-      Images are published as assets on the
-      <a href="https://github.com/frozzydoggy/frozixLinux/releases/latest" target="_blank" rel="noopener noreferrer">latest GitHub Release</a>.
-      Download both the <code>.iso</code> file and <code>SHA256SUMS</code> from the same release.
-    </p>
-    <p id="release-status" class="muted">Checking latest release metadata...</p>
+    <p data-release-status>Checking latest GitHub Release...</p>
 
-    <h2>Prepare the installation medium</h2>
-    <p>Replace <code>/dev/sdX</code> with your USB flash drive (not a partition like <code>sdb1</code>):</p>
-    <pre><code>lsblk -d -o NAME,SIZE,MODEL,TRAN
-sudo dd bs=4M if=frozixlinux-x86_64.iso of=/dev/sdX conv=fsync status=progress</code></pre>
-
-    <div class="callout warn">
-      <strong>Warning:</strong> <code>dd</code> overwrites the target device immediately. Double-check the drive name before running it.
+    <div class="arch-table-wrap">
+      <table class="arch-table">
+        <thead>
+          <tr>
+            <th>File</th>
+            <th>Size</th>
+            <th>Source</th>
+          </tr>
+        </thead>
+        <tbody id="release-assets-body">
+          <tr>
+            <td><code>frozixlinux-x86_64.iso</code></td>
+            <td>Release asset</td>
+            <td><a href="https://github.com/frozzydoggy/frozixLinux/releases/latest" target="_blank" rel="noopener noreferrer">Releases page</a></td>
+          </tr>
+          <tr>
+            <td><code>SHA256SUMS</code></td>
+            <td>Checksum</td>
+            <td><a href="https://github.com/frozzydoggy/frozixLinux/releases/latest" target="_blank" rel="noopener noreferrer">Releases page</a></td>
+          </tr>
+        </tbody>
+      </table>
     </div>
+
+    <h2>Verify checksum</h2>
+    <div class="code-box"><pre><code>sha256sum -c SHA256SUMS --ignore-missing</code></pre></div>
+
+    <h2>Write image to USB drive</h2>
+    <div class="notice warn"><strong>Warning:</strong> Replace <code>/dev/sdX</code> with your target USB disk, never a mounted partition.</div>
+    <div class="code-box"><pre><code>lsblk -d -o NAME,SIZE,MODEL,TRAN
+sudo dd bs=4M if=frozixlinux-x86_64.iso of=/dev/sdX conv=fsync status=progress</code></pre></div>
   </main>
 
-  <script src="assets/install-guide.js"></script>
-  <script src="assets/release-check.js"></script>
+  <footer class="arch-footer">
+    frozixLinux downloads · Assets attached to GitHub Releases
+  </footer>
+  <script src="assets/arch.js"></script>
+</body>
+</html><!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Download — frozixLinux</title>
+  <link rel="stylesheet" href="assets/arch.css">
+</head>
+<body>
+  <header class="arch-topbar">
+    <div class="arch-topbar-inner">
+      <a class="arch-brand" href="index.html">
+        <span class="arch-mark">f</span>
+        <span>frozixLinux</span>
+      </a>
+      <nav class="arch-nav">
+        <a href="index.html">Home</a>
+        <a class="active" href="download.html">Download</a>
+        <a href="install.html">Install</a>
+        <a href="https://github.com/frozzydoggy/frozixLinux" target="_blank" rel="noopener noreferrer">Repository</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="arch-container">
+    <h1>Download frozixLinux</h1>
+    <p data-release-status>Checking latest GitHub Release...</p>
+
+    <div class="arch-table-wrap">
+      <table class="arch-table">
+        <thead>
+          <tr>
+            <th>File</th>
+            <th>Size</th>
+            <th>Source</th>
+          </tr>
+        </thead>
+        <tbody id="release-assets-body">
+          <tr>
+            <td><code>frozixlinux-x86_64.iso</code></td>
+            <td>Release asset</td>
+            <td><a href="https://github.com/frozzydoggy/frozixLinux/releases/latest" target="_blank" rel="noopener noreferrer">Releases page</a></td>
+          </tr>
+          <tr>
+            <td><code>SHA256SUMS</code></td>
+            <td>Checksum</td>
+            <td><a href="https://github.com/frozzydoggy/frozixLinux/releases/latest" target="_blank" rel="noopener noreferrer">Releases page</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Verify checksum</h2>
+    <div class="code-box"><pre><code>sha256sum -c SHA256SUMS --ignore-missing</code></pre></div>
+
+    <h2>Write image to USB drive</h2>
+    <div class="notice warn"><strong>Warning:</strong> Replace <code>/dev/sdX</code> with your target USB disk, never a mounted partition.</div>
+    <div class="code-box"><pre><code>lsblk -d -o NAME,SIZE,MODEL,TRAN
+sudo dd bs=4M if=frozixlinux-x86_64.iso of=/dev/sdX conv=fsync status=progress</code></pre></div>
+  </main>
+
+  <footer class="arch-footer">
+    frozixLinux downloads · Assets attached to GitHub Releases
+  </footer>
+  <script src="assets/arch.js"></script>
 </body>
 </html>
